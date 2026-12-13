@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberlight Descent — a roguelike deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header id="topbar" class="hidden">
+  <div class="brand"><span class="brand-flame"></span> Emberlight Descent</div>
+  <div class="stat" id="stat-hp" title="Health"></div>
+  <div class="stat" id="stat-gold" title="Gold"></div>
+  <div class="stat" id="stat-floor" title="Floor"></div>
+  <div class="stat" id="stat-deck" title="Cards in your deck — click to view"></div>
+  <div id="relic-row" title="Relics"></div>
+  <div id="potion-row" title="Potions — click to use"></div>
+</header>
+
+<main id="stage">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-lantern" id="title-lantern"></div>
+    <h1 class="game-title">EMBERLIGHT<br>DESCENT</h1>
+    <p class="tagline">The tower drowned. The clocks rusted. One lantern still burns — yours.</p>
+    <p class="howto">
+      Climb the branching map room by room. Play cards with <b>energy</b>, read each enemy's
+      <b>intent</b> before it strikes, and draft a stronger deck after every fight.
+      Rest, trade, gamble on strange events — then face <b>The Extinguisher</b> at the top.
+    </p>
+    <div class="title-keys">
+      <span><kbd>1</kbd>–<kbd>9</kbd> play a card</span>
+      <span><kbd>E</kbd> / <kbd>Space</kbd> end turn</span>
+      <span><kbd>M</kbd> map</span>
+      <span>mouse works too</span>
+    </div>
+    <button id="btn-start" class="big-btn">Light the lantern — begin the descent</button>
+    <p class="fineprint">A complete roguelike deckbuilder in your browser. No downloads, no network.</p>
+  </section>
+
+  <!-- Map screen -->
+  <section id="screen-map" class="screen hidden">
+    <h2 class="screen-head">The Drowned Tower</h2>
+    <p class="screen-sub" id="map-sub">Choose your next room. Every path ends at the boss.</p>
+    <div id="map-wrap">
+      <svg id="map-edges" aria-hidden="true"></svg>
+      <div id="map-nodes"></div>
+    </div>
+    <div id="map-legend"></div>
+  </section>
+
+  <!-- Combat screen -->
+  <section id="screen-combat" class="screen hidden">
+    <div id="arena">
+      <div id="arena-arches" aria-hidden="true"></div>
+      <div id="combat-banner" class="hidden"></div>
+      <div id="player-side"></div>
+      <div id="enemy-side"></div>
+      <div id="floaters" aria-hidden="true"></div>
+    </div>
+    <div id="combat-bar">
+      <div id="energy-orb" title="Energy — spend it to play cards"></div>
+      <div id="pile-draw" class="pile" title="Draw pile"></div>
+      <div id="hand"></div>
+      <div id="pile-discard" class="pile" title="Discard pile"></div>
+      <button id="btn-end-turn">End Turn<br><small>E / Space</small></button>
+    </div>
+    <div id="combat-hint"></div>
+  </section>
+
+  <!-- Overlay panel: rewards, rest, shop, events, endings -->
+  <section id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-body"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
